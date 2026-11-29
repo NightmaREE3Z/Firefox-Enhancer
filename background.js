@@ -12,6 +12,33 @@ import { findBlockedHost, findHardBlockedHost, getHostsStatus as getFocusMasterH
 import { getTrustedSiteDescriptors } from "./blocker/trusted-sites.js";
 import { hasScopedLinkRulesForUrl, matchLink, matchTld } from "./blocker/matcher.js";
 
+// Register the lightweight Reddit TLD bridge before the other background work.
+// Focus Master's dataset remains the authoritative TLD source on both platforms.
+const BRAVEFOX_REDDIT_TLD_CACHE = "bravefoxRedditTldPolicyV1";
+let braveFoxRedditTldRequest = null;
+function braveFoxReadRedditTlds() {
+  if (braveFoxRedditTldRequest) return braveFoxRedditTldRequest;
+  braveFoxRedditTldRequest = Promise.resolve().then(() => loadDataset()).then(async dataset => {
+    if (!Array.isArray(dataset?.tlds)) throw new Error("TLD dataset unavailable");
+    const blockedTLDs = dataset.tlds.slice();
+    try {
+      const previous = (await browser.storage.local.get(BRAVEFOX_REDDIT_TLD_CACHE))[BRAVEFOX_REDDIT_TLD_CACHE];
+      if (JSON.stringify(previous) !== JSON.stringify(blockedTLDs)) {
+        await browser.storage.local.set({ [BRAVEFOX_REDDIT_TLD_CACHE]: blockedTLDs });
+      }
+    } catch (_) {}
+    return { ok: true, blockedTLDs };
+  }).catch(error => ({ ok: false, error: String(error?.message || error) }))
+    .finally(() => { braveFoxRedditTldRequest = null; });
+  return braveFoxRedditTldRequest;
+}
+browser.runtime.onMessage.addListener(message => {
+  if (message?.type !== "BRAVEFOX_GET_BLOCKED_TLDS") return undefined;
+  return braveFoxReadRedditTlds();
+});
+void braveFoxReadRedditTlds();
+
+
 // === BraveFox Web Store-only rule bridge =====================================
 // Reads only the dedicated editable ID/regex arrays in scripts/google.js.
 // This does NOT import Google Search's nuclear, soft-result or redirect lists.
