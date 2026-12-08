@@ -217,8 +217,12 @@ const HOSTS_SOURCES = [
 ];
 
 const ALLOWED_SITES = new Set([
-  "sieni.us",
-  "sieni.es"
+  	"sieni.us",
+  	"sieni.es",
+	"dailywrestling.cc",
+	"sportsframe.me",
+	"chatgpt.com",
+	"openai.com"
 ]);
 
 // Editable TLD enforcement is owned by the built-in Focus Master blockedTLDs.csv dataset.
