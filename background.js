@@ -1,3 +1,4 @@
+import './scripts/YTChannelSync.js';
 // BraveFox Enhancer unified Firefox background entry point.
 // Shared by Firefox PC/ESR and Firefox Android/Fenix Nightly.
 // Platform-exclusive behavior lives in modules/pc-esr.js and modules/fenix-nightly.js.
