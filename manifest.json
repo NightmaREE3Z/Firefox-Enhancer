@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "BraveFox Enhancer",
-  "version": "30.2.0",
+  "version": "30.2.2",
   "description": "Unified for Firefox PC and Android personal use, for more peaceful Interwebs experience",
   "background": {
     "scripts": [
@@ -17,6 +17,7 @@
     "tabs",
     "contextMenus",
     "storage",
+    "identity",
     "alarms",
     "<all_urls>"
   ],
