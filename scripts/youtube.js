@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         YTClean
-// @version	 29.9.5
-// @date     	 2026-11-16
+// @version	 30.2.6
+// @date     	 2026-12-12
 // @description  Enhances my YouTube experience by blocking trackers and hiding garbage, such as shorts.
 // @match        https://*.youtube.com/*
 // @run-at       document-start
