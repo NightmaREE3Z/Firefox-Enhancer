@@ -9,7 +9,7 @@ import './blocker/service.js';
 import { isCompletelyExcludedHostname, isCompletelyExcludedUrl, isGoogleMapsOrEarthUrl } from "./blocker/shared.js";
 import { getSettings, loadDataset } from "./blocker/storage.js";
 import { findTimeRuleBlock } from "./blocker/timers.js";
-import { findBlockedHost, findHardBlockedHost, getHostsStatus as getFocusMasterHostsStatus, updateHosts as updateFocusMasterHosts } from "./blocker/hosts.js";
+import { findBlockedHost, findHardBlockedHost, getSupplementalAllowedSites, getPlatformBlockedSites, getHostsStatus as getFocusMasterHostsStatus, updateHosts as updateFocusMasterHosts } from "./blocker/hosts.js";
 import { getTrustedSiteDescriptors } from "./blocker/trusted-sites.js";
 import { hasScopedLinkRulesForUrl, matchLink, matchTld } from "./blocker/matcher.js";
 
@@ -218,9 +218,6 @@ const HOSTS_SOURCES = [
 ];
 
 const ALLOWED_SITES = new Set([
-  	"sieni.us",
-  	"sieni.es",
-	"dailywrestling.cc",
 	"sportsframe.me",
 	"chatgpt.com",
 	"openai.com"
@@ -952,6 +949,8 @@ async function getBraveFoxCentralUrlPolicySnapshot() {
       ...ALLOWED_SITES,
       ...(Array.isArray(trusted?.domains) ? trusted.domains : [])
     ])),
+    supplementalAllowedHosts: getSupplementalAllowedSites(),
+    platformBlockedHosts: getPlatformBlockedSites(),
     allowedPathRules: Array.isArray(trusted?.pathRules)
       ? trusted.pathRules.map(rule => ({ ...rule }))
       : [],
