@@ -2433,6 +2433,7 @@ function braveFoxChatGptProtectedRouteKey(rawUrl) {
     if (url.protocol !== "https:" || url.hostname.toLowerCase() !== "chatgpt.com") return "";
     const path = braveFoxNormalizeChatGptPath(url.pathname);
     const hash = decodeURIComponent(url.hash || "").toLowerCase();
+    if (hash === '#bravefox-dot-instructions') return 'dot-instructions';
     const protectedId = "6ab47ad73fe88191b5861b9b1f45132a";
     if (path === `/library/d/${protectedId}` || path.startsWith(`/library/d/${protectedId}/`)) return "library-protected-files";
     if ((path === "/space" || path.startsWith("/space/")) && (
@@ -2613,6 +2614,7 @@ browser.runtime.onMessage.addListener((message, sender) => {
       let match = null;
       for (const [id, request] of Object.entries(requests)) {
         if (!request?.approved || request.tabId !== tabId || request.routeKey !== routeKey) continue;
+        if (routeKey === 'dot-instructions' && request.returnUrl !== currentUrl) continue;
         if (!match || Number(request.createdAt) > Number(match.createdAt)) {
           matchId = id;
           match = request;
