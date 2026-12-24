@@ -80,7 +80,6 @@
             'addons.mozilla.org/*',
             'firefox.com/*',
             'mozilla.org/*',
-            'mega.nz*',
             'wiseoldman.net/*',
             'microsoft.com/fi-fi/edge/launch*',
             '*microsoft.com/en-us/edge/launch*',
