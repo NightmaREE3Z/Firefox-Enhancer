@@ -335,6 +335,8 @@ const blockedSites = [
    "tiktok.com/lataa",
    "search.pullpush.io",
    "pullpush.io",
+   "redveal.com",
+   "rosint.dev",
    "anysaver.app/snapchat-video-downloader",
    "cobalt.tools",
    "dolphinradar.com",
